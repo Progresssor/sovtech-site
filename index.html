@@ -141,8 +141,10 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1180px) { .top .btn.solid { display: none; } }
-@media (max-width: 860px) { .hero .wrap, .item { grid-template-columns: 1fr; } footer.foot .wrap { grid-template-columns: 1fr 1fr; } .row { grid-template-columns: 1fr 120px; } .row img { width: 120px; } .top .nav { display: none; } }
-@media (max-width: 560px) { input.search { width: 100%; } .phone { display: none; } }
+@media (max-width: 860px) { .hero .wrap, .item { grid-template-columns: 1fr; } footer.foot .wrap { grid-template-columns: 1fr 1fr; } .row { grid-template-columns: 1fr 120px; } .row img { width: 120px; }
+  /* phone: the menu becomes a swipeable strip under the logo instead of disappearing */
+  .top .wrap { flex-wrap: wrap; row-gap: 6px; padding-bottom: 0; } .top .nav { order: 3; width: 100%; flex-wrap: nowrap; gap: 22px; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; } .top .nav::-webkit-scrollbar { display: none; } .top .nav a { white-space: nowrap; } }
+@media (max-width: 560px) { input.search { width: 100%; } .phone { font-size: 13px; padding: 8px 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .hero h1 .w { opacity: 1; transform: none; } }
 </style>
 
@@ -156,7 +158,7 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
       <a href="#guarantee" data-nav="guarantee">Гарантия</a>
       <a href="#contacts" data-nav="contacts">Контакты</a>
     </nav>
-    <a class="phone" href="tel:+79990000000">+7 (999) 000-00-00</a>
+    <a class="phone" href="tel:+79375745646">+7 (937) 574-56-46</a>
     <a class="btn solid" href="#contacts" style="padding:10px 18px;font-size:14px">Оставить заявку</a>
   </div>
 </header>
@@ -258,10 +260,8 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
     <h1>Поговорим о вашей задаче</h1>
     <div class="blocks" style="grid-template-columns: 1fr 1.3fr; align-items:start">
       <ul class="contact-list">
-        <li><small>Телефон</small><a href="tel:+79990000000">+7 (999) 000-00-00</a></li>
-        <li><small>WhatsApp / Telegram</small><span>+7 (999) 000-00-00</span></li>
-        <li><small>Email</small><span>info@example.ru</span></li>
-        <li><small>Адрес</small><span>Адрес склада и офиса</span></li>
+        <li><small>Телефон и WhatsApp</small><a href="tel:+79375745646">+7 (937) 574-56-46</a><a href="https://wa.me/79375745646" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
+        <li><small>Телефон и WhatsApp</small><a href="tel:+79677726965">+7 (967) 772-69-65</a><a href="https://wa.me/79677726965" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
         <li><small>График работы</small><span>Пн–Пт, 9:00–18:00</span></li>
       </ul>
       <div>
@@ -280,9 +280,9 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
             <label>Артикул или VIN<input name="art"></label>
           </div>
           <label class="full">Комментарий<textarea name="comment" rows="3"></textarea></label>
-          <div><button class="btn solid" type="submit">Отправить заявку</button></div>
+          <div><button class="btn solid" type="submit">Отправить в WhatsApp</button></div>
         </form>
-        <p class="ok-msg" id="ok" hidden>Демо-версия: заявка не отправлена. Подключим отправку на почту или в CRM.</p>
+        <p class="ok-msg" id="ok" hidden>Открылся WhatsApp с готовой заявкой: нажмите «Отправить». Если WhatsApp не открылся, позвоните: <a href="tel:+79375745646">+7 (937) 574-56-46</a>.</p>
       </div>
     </div>
   </section>
@@ -304,165 +304,31 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
     </div>
     <div>
       <h3>Связь</h3>
-      <a href="tel:+79990000000">+7 (999) 000-00-00</a><a href="#contacts">Оставить заявку</a>
+      <a href="tel:+79375745646">+7 (937) 574-56-46</a><a href="tel:+79677726965">+7 (967) 772-69-65</a><a href="https://wa.me/79375745646" target="_blank" rel="noopener">WhatsApp</a><a href="#contacts">Оставить заявку</a>
     </div>
   </div>
-  <div class="wrap"><p class="legal">Карточки, цены и контакты на этой странице — примеры для демонстрации.</p></div>
+  <div class="wrap"><p class="legal">Наличие, цены и сроки уточняйте у менеджера.</p></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>if(!window.THREE)document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>
-/* Renders built at load from real geometry: physical paint with clearcoat, chrome, glass,
-   an environment map from softboxes, soft shadows. Each becomes a JPEG in SHOTS. */
-const SHOTS = {};
-function renderAll() {
-  const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  R.setSize(1200, 750, false);
-  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .9;
-  R.setClearColor(0x0c0f14, 1);
-
-  const es = new THREE.Scene();
-  es.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), new THREE.MeshBasicMaterial({ color: 0x1a1f28, side: THREE.BackSide })));
-  const sb = (w, h, x, y, z, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
-  sb(30, 14, 0, 28, 0, 0xffffff, 1.6); sb(14, 30, -28, 10, 8, 0xfff1d6, 1.2); sb(14, 30, 26, 12, -10, 0xe4f1ff, 0.9); sb(40, 6, 0, 3, -30, 0xffffff, 0.6);
-  const ENV = new THREE.PMREMGenerator(R).fromScene(es, 0.04).texture;
-
-  const paint = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .36, clearcoat: 1, clearcoatRoughness: .05, envMap: ENV, envMapIntensity: .6 });
-  const DARK = new THREE.MeshStandardMaterial({ color: 0x1a1d23, roughness: .65, metalness: .3, envMap: ENV });
-  const TYRE = new THREE.MeshStandardMaterial({ color: 0x0d0e11, roughness: .9, envMap: ENV });
-  const ALLOY = new THREE.MeshPhysicalMaterial({ color: 0xb9c0ca, metalness: 1, roughness: .22, envMap: ENV, envMapIntensity: 1.2 });
-  const CHROME = new THREE.MeshPhysicalMaterial({ color: 0xe6eaf0, metalness: 1, roughness: .1, envMap: ENV, envMapIntensity: 1.4 });
-  const GLASS = new THREE.MeshPhysicalMaterial({ color: 0x0b1620, metalness: .2, roughness: .03, clearcoat: 1, envMap: ENV, envMapIntensity: 1.8 });
-  const LAMP = new THREE.MeshStandardMaterial({ color: 0xfff1c4, emissive: 0xfff1c4, emissiveIntensity: 1.4 });
-
-  const add = (g, geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
-  const B = (g, w, h, d, m, x, y, z, rz = 0) => add(g, new THREE.BoxGeometry(w, h, d), m, x, y, z, 0, 0, rz);
-  const CYL_Z = (g, r, len, m, x, y, z) => add(g, new THREE.CylinderGeometry(r, r, len, 40), m, x, y, z, Math.PI / 2);
-  const wheel = (g, x, z, r = .52, w = .36) => { CYL_Z(g, r, w, TYRE, x, r, z); CYL_Z(g, r * .62, w + .03, ALLOY, x, r, z); };
-
-  function stage(make, cam, look) {
-    const s = new THREE.Scene();
-    s.add(new THREE.HemisphereLight(0xc8d8ff, 0x0a0c10, .35));
-    const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(7, 11, 6); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, far: 40 }); key.shadow.radius = 5; key.shadow.bias = -.0004;
-    s.add(key);
-    const rim = new THREE.DirectionalLight(0xffd7a0, 1.6); rim.position.set(-9, 6, -7); s.add(rim);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 80), new THREE.ShadowMaterial({ opacity: .6 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
-    s.add(make());
-    const c = new THREE.PerspectiveCamera(26, 1200 / 750, .1, 200);
-    c.position.set(...cam); c.lookAt(...look);
-    R.render(s, c);
-    return R.domElement.toDataURL('image/jpeg', .92);
-  }
-
-  function dumpTruck(p) {
-    const g = new THREE.Group(), P = paint(p);
-    B(g, 6.6, .34, 1.7, DARK, -.5, 1.0, 0);                       // chassis
-    B(g, 1.45, 1.55, 2.15, P, 2.7, 1.9, 0);                       // cab
-    B(g, 1.25, .14, 2.05, P, 2.65, 2.75, 0);                      // roof
-    B(g, .05, .95, 1.95, GLASS, 3.44, 2.05, 0);                   // windscreen
-    B(g, .9, .6, .03, GLASS, 2.55, 2.15, 1.09); B(g, .9, .6, .03, GLASS, 2.55, 2.15, -1.09);
-    B(g, 1.15, .75, 1.95, P, 4.0, 1.25, 0);                       // bonnet
-    B(g, .05, .55, 1.6, CHROME, 4.59, 1.18, 0);                   // grille
-    B(g, .04, .14, .32, LAMP, 4.6, 1.5, .7); B(g, .04, .14, .32, LAMP, 4.6, 1.5, -.7);
-    B(g, .25, .22, 2.0, DARK, 4.62, .78, 0);                      // bumper
-    B(g, 4.0, .12, 2.1, DARK, -1.25, 1.45, 0);                    // bed floor
-    B(g, 4.0, 1.1, .09, P, -1.25, 2.0, 1.05); B(g, 4.0, 1.1, .09, P, -1.25, 2.0, -1.05);
-    B(g, .09, 1.1, 2.1, P, .75, 2.0, 0); B(g, .09, 1.1, 2.1, P, -3.25, 2.0, 0);
-    add(g, new THREE.CylinderGeometry(.14, .14, 2.2, 24), CHROME, .2, 1.9, 0, 0, 0, .55); // hoist ram
-    add(g, new THREE.CylinderGeometry(.08, .08, 1.8, 24), CHROME, 1.75, 2.1, 1.14);     // exhaust stack
-    [[3.0, 1.05], [-1.0, 1.05], [-2.1, 1.05]].forEach(([x, z]) => {
-      wheel(g, x, z); wheel(g, x, -z);
-      B(g, 1.15, .08, .62, DARK, x, 1.08, z < 0 ? -1.12 : 1.12);
-    });
-    return g;
-  }
-
-  function excavator(p) {
-    const g = new THREE.Group(), P = paint(p);
-    [-1.15, 1.15].forEach(z => {                                    // tracks
-      B(g, 3.6, .55, .5, DARK, 0, .4, z);
-      CYL_Z(g, .3, .5, DARK, -1.8, .4, z); CYL_Z(g, .3, .5, DARK, 1.8, .4, z);
-    });
-    B(g, 2.4, .7, 2.1, P, -.1, 1.05, 0);                            // house
-    B(g, 1.2, .55, 1.9, P, -1.1, 1.6, 0);                           // engine cover
-    B(g, .9, .9, 2.1, DARK, -2.0, 1.1, 0);                          // counterweight
-    B(g, 1.2, 1.4, 1.2, P, .5, 2.0, -.55);                          // cab
-    B(g, .04, 1.0, 1.0, GLASS, 1.12, 2.0, -.55); B(g, 1.0, 1.0, .04, GLASS, .5, 2.0, -1.16);
-    B(g, 1.3, .1, 1.3, P, .5, 2.78, -.55);
-    const boom = new THREE.Group(); boom.position.set(.5, 1.3, .45); boom.rotation.z = .85; g.add(boom);
-    B(boom, 2.7, .42, .5, P, 1.35, 0, 0);
-    const stick = new THREE.Group(); stick.position.set(2.7, 0, 0); stick.rotation.z = -2.0; boom.add(stick);
-    B(stick, 2.2, .34, .4, P, 1.1, 0, 0);
-    const bucket = new THREE.Group(); bucket.position.set(2.2, 0, 0); bucket.rotation.z = -.4; stick.add(bucket);
-    B(bucket, .9, .7, 1.0, DARK, .35, -.2, 0);
-    B(bucket, .1, .12, 1.0, CHROME, .85, -.55, 0);
-    return g;
-  }
-
-  function trailer(p) {
-    const g = new THREE.Group(), P = paint(p);
-    B(g, 8.6, .22, 2.4, DARK, 0, 1.25, 0);                          // deck
-    B(g, 8.4, .2, 2.3, DARK, 0, 1.02, 0);                           // chassis
-    B(g, 8.6, .42, .12, P, 0, 1.6, 1.2); B(g, 8.6, .42, .12, P, 0, 1.6, -1.2);
-    B(g, 1.6, .9, 1.4, P, 4.6, 1.5, 0);                             // gooseneck head
-    [-2.4, -3.2, -4.0].forEach(x => { wheel(g, x, 1.15); wheel(g, x, -1.15); });
-    B(g, .3, 1.5, .3, CHROME, 3.4, .75, .8);                        // landing leg
-    return g;
-  }
-
-  function car(p) {
-    const g = new THREE.Group(), P = paint(p);
-    B(g, 4.4, .72, 1.9, P, 0, .9, 0);
-    B(g, 2.3, .66, 1.7, GLASS, -.2, 1.62, 0);
-    B(g, 2.0, .1, 1.5, P, -.2, 2.0, 0);
-    B(g, .05, .14, .4, LAMP, 2.2, .95, .6); B(g, .05, .14, .4, LAMP, 2.2, .95, -.6);
-    [-1.4, 1.4].forEach(x => { wheel(g, x, .92, .35, .3); wheel(g, x, -.92, .35, .3); });
-    return g;
-  }
-
-  function gear() {
-    const g = new THREE.Group();
-    add(g, new THREE.CylinderGeometry(1, 1, .34, 72), CHROME, 0, 0, 0, Math.PI / 2);
-    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; B(g, .26, .3, .34, CHROME, Math.cos(a) * 1.08, Math.sin(a) * 1.08, 0, a - Math.PI / 2); }
-    CYL_Z(g, .36, .4, DARK, 0, 0, 0);
-    add(g, new THREE.CylinderGeometry(.14, .14, .42, 24), paint(0xb8c0cc), 0, 0, 0, Math.PI / 2);
-    g.position.y = 1.25;
-    return g;
-  }
-
-  const ORANGE = 0xE9A23B, WHITE = 0xE9ECF1, GRAPH = 0x2b313b, RED = 0xB8342B, SILVER = 0x9aa6b5;
-  SHOTS.dump = stage(() => dumpTruck(ORANGE), [14, 6.4, 14], [.4, 1.5, 0]);
-  SHOTS.dumpWhite = stage(() => dumpTruck(WHITE), [14, 6.4, 14], [.4, 1.5, 0]);
-  SHOTS.dumpGraph = stage(() => dumpTruck(GRAPH), [14, 6.4, 14], [.4, 1.5, 0]);
-  SHOTS.excavator = stage(() => excavator(ORANGE), [14, 6.8, 14], [.6, 1.7, 0]);
-  SHOTS.excavatorRed = stage(() => excavator(RED), [14, 6.8, 14], [.6, 1.7, 0]);
-  SHOTS.trailer = stage(() => trailer(WHITE), [15, 5.2, 15], [.6, 1.5, 0]);
-  SHOTS.car = stage(() => car(SILVER), [10, 4.2, 10], [0, 1, 0]);
-  SHOTS.gear = stage(gear, [3.2, 2.6, 4.8], [0, 1.25, 0]);
-  R.dispose();
-}
-try { renderAll(); } catch (e) { console.error('3D skipped, catalog still works', e); }
+const SHOTS = Object.fromEntries(['hero','car','parts','trucks','backhoe','flatbed-trailer','brake-pads','oil-filter','belt','shock','flatbed-truck','tractor','crawler-excavator','tank-trailer','used-car'].map(k => [k, `assets/img/photo/${k}.webp`]));
 
 /* ---- catalog ---- */
 const CATS = { parts: "Запчасти", cars: "Легковые автомобили", trucks: "Самосвалы и тягачи", special: "Спецтехника", trailers: "Прицепы и полуприцепы" };
 const ITEMS = [
-  { id: 1, cat: "parts", img: "gear", title: "Тормозные колодки передние КамАЗ 6520", art: "KM-6520-BP", brand: "Пример", state: "В наличии", specs: [["Совместимость", "КамАЗ 6520, 2010–2020"], ["Категория", "Тормозная система"], ["Срок поставки", "1–3 дня"]] },
-  { id: 2, cat: "parts", img: "gear", title: "Фильтр масляный MAN TGX", art: "MN-TGX-OF", brand: "Пример", state: "В наличии", specs: [["Совместимость", "MAN TGX, D26"], ["Категория", "Фильтры"], ["Срок поставки", "1–3 дня"]] },
-  { id: 3, cat: "parts", img: "gear", title: "Ремень генератора Volvo FH", art: "VL-FH-BLT", brand: "Пример", state: "Под заказ", specs: [["Совместимость", "Volvo FH, FM"], ["Категория", "Ремни"], ["Срок поставки", "5–10 дней"]] },
-  { id: 4, cat: "parts", img: "gear", title: "Амортизатор кабины ГАЗ Газель", art: "GZ-CAB-AM", brand: "Пример", state: "В наличии", specs: [["Совместимость", "ГАЗ Газель Next"], ["Категория", "Подвеска"], ["Срок поставки", "1–3 дня"]] },
+  { id: 1, cat: "parts", img: "brake-pads", title: "Тормозные колодки передние КамАЗ 6520", art: "KM-6520-BP", brand: "По запросу", state: "В наличии", specs: [["Совместимость", "КамАЗ 6520, 2010–2020"], ["Категория", "Тормозная система"], ["Срок поставки", "1–3 дня"]] },
+  { id: 2, cat: "parts", img: "oil-filter", title: "Фильтр масляный MAN TGX", art: "MN-TGX-OF", brand: "По запросу", state: "В наличии", specs: [["Совместимость", "MAN TGX, D26"], ["Категория", "Фильтры"], ["Срок поставки", "1–3 дня"]] },
+  { id: 3, cat: "parts", img: "belt", title: "Ремень генератора Volvo FH", art: "VL-FH-BLT", brand: "По запросу", state: "Под заказ", specs: [["Совместимость", "Volvo FH, FM"], ["Категория", "Ремни"], ["Срок поставки", "5–10 дней"]] },
+  { id: 4, cat: "parts", img: "shock", title: "Амортизатор кабины ГАЗ Газель", art: "GZ-CAB-AM", brand: "По запросу", state: "В наличии", specs: [["Совместимость", "ГАЗ Газель Next"], ["Категория", "Подвеска"], ["Срок поставки", "1–3 дня"]] },
   { id: 5, cat: "cars", img: "car", title: "Легковой автомобиль, новый, под заказ", art: "CAR-NEW-01", brand: "По запросу", state: "Под заказ", specs: [["Состояние", "Новый"], ["Срок поставки", "Уточняется"], ["Осмотр", "По записи"]] },
-  { id: 6, cat: "cars", img: "car", title: "Легковой автомобиль с пробегом", art: "CAR-USED-02", brand: "По запросу", state: "В наличии", specs: [["Состояние", "Б/у"], ["Пробег", "Укажем при заявке"], ["Осмотр", "По записи"]] },
-  { id: 7, cat: "trucks", img: "dump", title: "Самосвал КамАЗ 6520, 2018", art: "TR-KM-6520", brand: "КамАЗ", state: "В наличии", specs: [["Состояние", "Б/у"], ["Год", "2018"], ["Колёсная формула", "6×4"], ["Осмотр", "По записи"]] },
-  { id: 8, cat: "trucks", img: "dumpWhite", title: "Бортовой грузовик ГАЗ Газон Next", art: "TR-GZ-NX", brand: "ГАЗ", state: "Под заказ", specs: [["Состояние", "Новый"], ["Колёсная формула", "4×2"], ["Срок поставки", "Уточняется"]] },
-  { id: 9, cat: "trucks", img: "dumpGraph", title: "Седельный тягач Volvo FH", art: "TR-VL-FH", brand: "Volvo", state: "В наличии", specs: [["Состояние", "Б/у"], ["Колёсная формула", "6×2"], ["Осмотр", "По записи"]] },
-  { id: 10, cat: "special", img: "excavator", title: "Экскаватор-погрузчик JCB 3CX", art: "SP-JCB-3CX", brand: "JCB", state: "В наличии", specs: [["Состояние", "Б/у"], ["Тип", "Экскаватор-погрузчик"], ["Осмотр", "По записи"]] },
-  { id: 11, cat: "special", img: "excavatorRed", title: "Гусеничный экскаватор", art: "SP-XCMG-LW", brand: "XCMG", state: "Под заказ", specs: [["Состояние", "Новый"], ["Тип", "Гусеничный экскаватор"], ["Срок поставки", "Уточняется"]] },
-  { id: 12, cat: "trailers", img: "trailer", title: "Полуприцеп бортовой, 3 оси, 2021", art: "PR-BRT-3", brand: "Пример", state: "В наличии", specs: [["Тип", "Бортовой"], ["Оси", "3"], ["Год", "2021"], ["Осмотр", "По записи"]] },
-  { id: 13, cat: "trailers", img: "trailer", title: "Полуприцеп-цистерна", art: "PR-CST-01", brand: "Пример", state: "Под заказ", specs: [["Тип", "Цистерна"], ["Оси", "3"], ["Срок поставки", "Уточняется"]] }
+  { id: 6, cat: "cars", img: "used-car", title: "Легковой автомобиль с пробегом", art: "CAR-USED-02", brand: "По запросу", state: "В наличии", specs: [["Состояние", "Б/у"], ["Пробег", "Укажем при заявке"], ["Осмотр", "По записи"]] },
+  { id: 7, cat: "trucks", img: "hero", title: "Самосвал КамАЗ 6520, 2018", art: "TR-KM-6520", brand: "КамАЗ", state: "В наличии", specs: [["Состояние", "Б/у"], ["Год", "2018"], ["Колёсная формула", "6×4"], ["Осмотр", "По записи"]] },
+  { id: 8, cat: "trucks", img: "flatbed-truck", title: "Бортовой грузовик ГАЗ Газон Next", art: "TR-GZ-NX", brand: "ГАЗ", state: "Под заказ", specs: [["Состояние", "Новый"], ["Колёсная формула", "4×2"], ["Срок поставки", "Уточняется"]] },
+  { id: 9, cat: "trucks", img: "tractor", title: "Седельный тягач Volvo FH", art: "TR-VL-FH", brand: "Volvo", state: "В наличии", specs: [["Состояние", "Б/у"], ["Колёсная формула", "6×2"], ["Осмотр", "По записи"]] },
+  { id: 10, cat: "special", img: "backhoe", title: "Экскаватор-погрузчик JCB 3CX", art: "SP-JCB-3CX", brand: "JCB", state: "В наличии", specs: [["Состояние", "Б/у"], ["Тип", "Экскаватор-погрузчик"], ["Осмотр", "По записи"]] },
+  { id: 11, cat: "special", img: "crawler-excavator", title: "Гусеничный экскаватор", art: "SP-XCMG-LW", brand: "XCMG", state: "Под заказ", specs: [["Состояние", "Новый"], ["Тип", "Гусеничный экскаватор"], ["Срок поставки", "Уточняется"]] },
+  { id: 12, cat: "trailers", img: "flatbed-trailer", title: "Полуприцеп бортовой, 3 оси, 2021", art: "PR-BRT-3", brand: "По запросу", state: "В наличии", specs: [["Тип", "Бортовой"], ["Оси", "3"], ["Год", "2021"], ["Осмотр", "По записи"]] },
+  { id: 13, cat: "trailers", img: "tank-trailer", title: "Полуприцеп-цистерна", art: "PR-CST-01", brand: "По запросу", state: "Под заказ", specs: [["Тип", "Цистерна"], ["Оси", "3"], ["Срок поставки", "Уточняется"]] }
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const card = it => `<a class="card" href="#item-${it.id}">
@@ -470,7 +336,7 @@ const card = it => `<a class="card" href="#item-${it.id}">
   <div class="title">${esc(it.title)}</div>
   <div class="meta"><b>${esc(it.state)}</b> · арт. ${esc(it.art)}</div>
   <div class="price">Цена по запросу</div></a>`;
-const ROWS = [["parts", "Запчасти", "По марке, узлу и артикулу", "gear"], ["cars", "Легковые автомобили", "Новые и с пробегом", "car"], ["trucks", "Самосвалы и тягачи", "Самосвалы, тягачи, фургоны", "dump"], ["special", "Спецтехника", "Экскаваторы, погрузчики, краны", "excavator"], ["trailers", "Прицепы и полуприцепы", "Бортовые, цистерны, платформы", "trailer"]];
+const ROWS = [["parts", "Запчасти", "По марке, узлу и артикулу", "parts"], ["cars", "Легковые автомобили", "Новые и с пробегом", "car"], ["trucks", "Самосвалы и тягачи", "Самосвалы, тягачи, фургоны", "trucks"], ["special", "Спецтехника", "Экскаваторы, погрузчики, краны", "backhoe"], ["trailers", "Прицепы и полуприцепы", "Бортовые, цистерны, платформы", "flatbed-trailer"]];
 
 const $ = s => document.querySelector(s);
 let state = { cat: "all", q: "", topic: "Запчасть" };
@@ -505,7 +371,7 @@ function renderItem(id) {
         </table>
         <div class="row-btns">
           <a class="btn solid" href="#contacts">Оставить заявку</a>
-          <a class="btn line" href="tel:+79990000000">+7 (999) 000-00-00</a>
+          <a class="btn line" href="tel:+79375745646">+7 (937) 574-56-46</a>
         </div>
       </div>
     </div>`;
@@ -521,12 +387,19 @@ function route() {
   if (view === "contacts") $("#topic").value = state.topic;
   window.scrollTo(0, 0);
 }
-$("#hero-img").src = SHOTS.dump;
+$("#hero-img").src = SHOTS.hero;
 $("#rows").innerHTML = ROWS.map(([k, name, desc, img]) =>
   `<a class="row" href="#catalog-${k}"><div><div class="name">${esc(name)}</div><div class="desc">${esc(desc)}</div></div><img src="${SHOTS[img]}" alt="" loading="lazy"></a>`).join("");
 $("#home-grid").innerHTML = ITEMS.filter(i => [1, 7, 10, 12].includes(i.id)).map(card).join("");
 $("#q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
-$("#req").addEventListener("submit", e => { e.preventDefault(); $("#ok").hidden = false; });
+$("#req").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target), line = (k, v) => v ? `${k}: ${v}` : "";
+  const text = ["Заявка с сайта СовТех", line("Имя", f.get("name")), line("Телефон", f.get("phone")), line("Что нужно", f.get("topic")),
+    line("Марка и модель", f.get("model")), line("Артикул или VIN", f.get("art")), line("Комментарий", f.get("comment"))].filter(Boolean).join("\n");
+  window.open("https://wa.me/79375745646?text=" + encodeURIComponent(text), "_blank", "noopener");
+  $("#ok").hidden = false;
+});
 window.addEventListener("hashchange", route);
 route();
 </script>
