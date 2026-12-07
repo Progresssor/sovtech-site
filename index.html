@@ -1,4 +1,7 @@
+<!doctype html>
+<html lang="ru">
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0F14'/%3E%3Cpath d='M8 24 13 8M14.5 24 19.5 8M21 24 26 8' stroke='%23E9A23B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>СовТех — техника и запчасти</title>
@@ -46,24 +49,24 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .top .btn.solid { height: 42px; padding: 0 18px; font-size: 14px; }
 
 /* home hero: light headline over the truck photograph, glass VIN card kept from the landing */
-.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(56px, 8vw, 110px); }
-.hero h1 { font-size: clamp(48px, 7vw, 104px); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(56px, 8vw, 110px) clamp(40px, 5vw, 64px); }
+.hero h1 { font-size: clamp(44px, 6vw, 88px); }
 .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.5em); animation: wrise .9s var(--ease) forwards; }
 .hero h1 .w:nth-child(1) { animation-delay: .05s; } .hero h1 .w:nth-child(2) { animation-delay: .12s; } .hero h1 .w:nth-child(3) { animation-delay: .19s; } .hero h1 .w:nth-child(4) { animation-delay: .26s; } .hero h1 .w:nth-child(5) { animation-delay: .33s; } .hero h1 .w:nth-child(6) { animation-delay: .4s; } .hero h1 .w:nth-child(7) { animation-delay: .47s; } .hero h1 .w:nth-child(8) { animation-delay: .54s; }
 @keyframes wrise { to { opacity: 1; transform: none; } }
 .hero .lead { font-size: 18px; color: #C5CBD5; max-width: 44ch; margin-top: 22px; }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
 .hero figure { margin: 0; }
-.hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); animation: reveal 1.1s var(--ease) both; }
+.hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); animation: reveal 1.1s var(--ease) both; }
 @keyframes reveal { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
 
 /* directions as rows with a hover that slides the name */
 .rows { border-top: 1px solid var(--line); margin-top: 40px; }
-.row { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease); }
+.row { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease); }
 .row:hover { padding-left: 14px; }
 .row .name { font: 500 clamp(20px, 2.4vw, 30px) var(--display); letter-spacing: -.02em; transition: color .25s; }
 .row .desc { color: var(--mute); font-size: 15px; margin-top: 6px; }
-.row img { width: 200px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); transition: transform .6s var(--ease); }
+.row img { width: 280px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); transition: transform .6s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .row:hover img { transform: scale(1.03); } .row:hover .name { color: var(--accent); } }
 
 /* catalogue: filter tabs with an amber underline, search as a quiet field */
@@ -74,7 +77,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 @media (hover: hover) and (pointer: fine) { .filters a:hover { color: var(--fg); } }
 input.search { font: 500 15px var(--text); color: var(--fg); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; width: 300px; max-width: 100%; min-width: 0; transition: border-color .25s; }
 input.search:focus { outline: none; border-color: var(--accent); }
-input.search::placeholder { color: #5F6874; }
+input.search::placeholder { color: #8A93A0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .card { position: relative; text-decoration: none; display: block; min-width: 0; padding: 14px 14px 22px; border-radius: 22px; background: var(--ink-2); border: 1px solid var(--line); transition: transform .35s var(--ease), border-color .3s; }
 .card .frame { overflow: hidden; border-radius: 14px; background: #0E1218; }
@@ -134,7 +137,29 @@ footer.foot .wrap { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); 
 footer.foot a { color: var(--fg); text-decoration: none; display: block; margin-bottom: 8px; transition: color .2s; }
 footer.foot a:hover { color: var(--accent); }
 footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: uppercase; letter-spacing: .14em; }
-.legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; color: #5F6874; }
+.legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; color: #8A93A0; }
+
+.row .count { font-size: 13px; color: var(--accent); margin-top: 10px; font-weight: 600; }
+.hero .reach { margin-top: 22px; font-size: 15px; color: var(--mute); }
+.hero .reach a { color: var(--fg); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(233,162,59,.45); transition: border-color .2s; }
+.hero .reach a:hover { border-color: var(--accent); }
+.facts { list-style: none; margin: 0; padding: 22px 0 clamp(40px, 6vw, 72px); display: flex; flex-wrap: wrap; gap: 12px 36px; border-top: 1px solid var(--line); font-size: 14px; color: #C5CBD5; }
+.hero .wrap.facts-wrap { display: block; padding-block: 0; }
+.facts li { display: flex; align-items: center; gap: 10px; }
+.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.step-n { color: var(--accent); font-variant-numeric: tabular-nums; }
+input, textarea { caret-color: var(--accent); }
+.btn svg, .mbar svg { flex: none; }
+
+/* closing call to action: the last thing before the footer on every page but contacts */
+.cta { border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--ink), #17130D); }
+.cta .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding-block: clamp(56px, 7vw, 96px); }
+.cta h2 { margin-bottom: .35em; }
+.cta p { color: #C5CBD5; margin: 0; }
+.cta .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* phone: call and WhatsApp always under the thumb */
+.mbar { display: none; }
 
 [hidden] { display: none !important; }
 .view { animation: fade .6s var(--ease) both; }
@@ -142,6 +167,10 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
 
 @media (max-width: 1180px) { .top .btn.solid { display: none; } }
 @media (max-width: 860px) { .hero .wrap, .item { grid-template-columns: 1fr; } footer.foot .wrap { grid-template-columns: 1fr 1fr; } .row { grid-template-columns: 1fr 120px; } .row img { width: 120px; }
+  .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; inset: auto 0 0 0; z-index: 30; padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: rgba(12,15,20,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; font-size: 15px; text-decoration: none; }
+  .mbar a.wa { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
   /* phone: the menu becomes a swipeable strip under the logo instead of disappearing */
   .top .wrap { flex-wrap: wrap; row-gap: 6px; padding-bottom: 0; } .top .nav { order: 3; width: 100%; flex-wrap: nowrap; gap: 22px; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; } .top .nav::-webkit-scrollbar { display: none; } .top .nav a { white-space: nowrap; } }
 @media (max-width: 560px) { input.search { width: 100%; } .phone { font-size: 13px; padding: 8px 12px; } }
@@ -175,9 +204,13 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
             <a class="btn solid" href="#catalog">Смотреть каталог</a>
             <a class="btn line" href="#contacts">Подобрать запчасть</a>
           </div>
+          <p class="reach">Или сразу: <a href="tel:+79375745646">+7 (937) 574-56-46</a> · <a href="https://wa.me/79375745646" target="_blank" rel="noopener">WhatsApp</a></p>
         </div>
-        <figure><img id="hero-img" alt="Самосвал КамАЗ 6520"></figure>
+        <figure><img id="hero-img" alt="Самосвал КамАЗ 6520" width="1200" height="800"></figure>
       </div>
+      <div class="wrap facts-wrap"><ul class="facts">
+        <li>Подбор по артикулу и VIN</li><li>Доставка по России</li><li>Самовывоз со склада</li><li>Договор и счёт для организаций</li>
+      </ul></div>
     </div>
 
     <div class="wrap sec" style="padding-top:0">
@@ -194,10 +227,10 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
     <div class="wrap sec" style="padding-top:0">
       <h2>Как заказать</h2>
       <div class="blocks">
-        <div><h3>1. Заявка</h3><p>Телефон, марка или артикул, что нужно.</p></div>
-        <div><h3>2. Уточнение</h3><p>Менеджер проверит наличие, цену и срок.</p></div>
-        <div><h3>3. Документы</h3><p>Договор или счёт для физлиц и организаций.</p></div>
-        <div><h3>4. Передача</h3><p>Доставляем по России или выдаём на складе.</p></div>
+        <div><h3><span class="step-n">1.</span> Заявка</h3><p>Телефон, марка или артикул, что нужно.</p></div>
+        <div><h3><span class="step-n">2.</span> Уточнение</h3><p>Менеджер проверит наличие, цену и срок.</p></div>
+        <div><h3><span class="step-n">3.</span> Документы</h3><p>Договор или счёт для физлиц и организаций.</p></div>
+        <div><h3><span class="step-n">4.</span> Передача</h3><p>Доставляем по России или выдаём на складе.</p></div>
       </div>
     </div>
   </section>
@@ -288,6 +321,24 @@ footer.foot h3 { color: var(--fg); font: 700 12px var(--text); text-transform: u
   </section>
 </main>
 
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div>
+      <h2>Не нашли нужное?</h2>
+      <p>Напишите марку, модель, артикул или VIN: проверим наличие, цену и срок.</p>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="https://wa.me/79375745646" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Написать в WhatsApp</a>
+      <a class="btn line" href="tel:+79375745646"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 (937) 574-56-46</a>
+    </div>
+  </div>
+</section>
+
+<nav class="mbar" aria-label="Быстрая связь">
+  <a href="tel:+79375745646"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Позвонить</a>
+  <a class="wa" href="https://wa.me/79375745646" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>
+</nav>
+
 <footer class="foot">
   <div class="wrap">
     <div>
@@ -339,6 +390,8 @@ const card = it => `<a class="card" href="#item-${it.id}">
 const ROWS = [["parts", "Запчасти", "По марке, узлу и артикулу", "parts"], ["cars", "Легковые автомобили", "Новые и с пробегом", "car"], ["trucks", "Самосвалы и тягачи", "Самосвалы, тягачи, фургоны", "trucks"], ["special", "Спецтехника", "Экскаваторы, погрузчики, краны", "backhoe"], ["trailers", "Прицепы и полуприцепы", "Бортовые, цистерны, платформы", "flatbed-trailer"]];
 
 const $ = s => document.querySelector(s);
+const positions = n => { const m10 = n % 10, m100 = n % 100; return n + " " + (m10 === 1 && m100 !== 11 ? "позиция" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? "позиции" : "позиций"); };
+console.assert([1, 2, 5, 11, 22, 25].map(positions).join() === "1 позиция,2 позиции,5 позиций,11 позиций,22 позиции,25 позиций");
 let state = { cat: "all", q: "", topic: "Запчасть" };
 
 function renderFilters() {
@@ -385,11 +438,12 @@ function route() {
   if (view === "catalog") { state.cat = CATS[arg] ? arg : "all"; renderFilters(); renderGrid(); }
   if (view === "item") renderItem(arg);
   if (view === "contacts") $("#topic").value = state.topic;
+  $("#cta").hidden = view === "contacts";
   window.scrollTo(0, 0);
 }
 $("#hero-img").src = SHOTS.hero;
 $("#rows").innerHTML = ROWS.map(([k, name, desc, img]) =>
-  `<a class="row" href="#catalog-${k}"><div><div class="name">${esc(name)}</div><div class="desc">${esc(desc)}</div></div><img src="${SHOTS[img]}" alt="" loading="lazy"></a>`).join("");
+  `<a class="row" href="#catalog-${k}"><div><div class="name">${esc(name)}</div><div class="desc">${esc(desc)}</div><div class="count">${positions(ITEMS.filter(i => i.cat === k).length)}</div></div><img src="${SHOTS[img]}" alt="" loading="lazy"></a>`).join("");
 $("#home-grid").innerHTML = ITEMS.filter(i => [1, 7, 10, 12].includes(i.id)).map(card).join("");
 $("#q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
 $("#req").addEventListener("submit", e => {
