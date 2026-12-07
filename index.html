@@ -125,9 +125,20 @@ form.req input, form.req select, form.req textarea { font: 500 15px var(--text);
 form.req input:focus, form.req select:focus, form.req textarea:focus { border-color: var(--accent); outline: none; }
 form.req option { background: var(--ink-2); }
 @media (max-width: 560px) { form.req .pair { grid-template-columns: 1fr; } }
+form.req label.consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 500; font-size: 13px; line-height: 1.5; color: var(--mute); cursor: pointer; }
+form.req label.consent input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+form.req label.consent input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+form.req label.consent a { color: var(--fg); text-underline-offset: 3px; }
+.doc { max-width: 820px; }
+.doc h1 { font-size: clamp(32px, 4vw, 52px); }
+.doc h2 { font: 700 19px/1.3 var(--text); letter-spacing: -.01em; margin: 40px 0 12px; }
+.doc p, .doc li { color: #C5CBD5; }
+.doc ul { padding-left: 20px; margin: 0 0 1em; }
+.doc li { margin-bottom: 6px; }
+.doc a { color: var(--accent); }
 .ok-msg { margin-top: 16px; max-width: 600px; color: var(--accent); font-size: 15px; }
 .blocks > .contact-list { background: var(--ink); padding: 32px 28px; }
-.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; align-content: start; }
 .contact-list li { display: flex; flex-direction: column; gap: 4px; font-size: 18px; }
 .contact-list small { color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
 
@@ -291,7 +302,7 @@ input, textarea { caret-color: var(--accent); }
   <section class="view wrap sec" data-view="contacts" hidden>
     <p class="crumbs"><a href="#home">Главная</a> / Контакты</p>
     <h1>Поговорим о вашей задаче</h1>
-    <div class="blocks" style="grid-template-columns: 1fr 1.3fr; align-items:start">
+    <div class="blocks" style="grid-template-columns: 1fr 1.3fr">
       <ul class="contact-list">
         <li><small>Телефон и WhatsApp</small><a href="tel:+79375745646">+7 (937) 574-56-46</a><a href="https://wa.me/79375745646" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
         <li><small>Телефон и WhatsApp</small><a href="tel:+79677726965">+7 (967) 772-69-65</a><a href="https://wa.me/79677726965" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
@@ -313,11 +324,49 @@ input, textarea { caret-color: var(--accent); }
             <label>Артикул или VIN<input name="art"></label>
           </div>
           <label class="full">Комментарий<textarea name="comment" rows="3"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие ООО «СОВТЕХ» на обработку указанных мной персональных данных (имя, телефон, сведения о технике) для обработки заявки, в соответствии с <a href="#privacy">Политикой обработки персональных данных</a>.</span></label>
           <div><button class="btn solid" type="submit">Отправить в WhatsApp</button></div>
         </form>
         <p class="ok-msg" id="ok" hidden>Открылся WhatsApp с готовой заявкой: нажмите «Отправить». Если WhatsApp не открылся, позвоните: <a href="tel:+79375745646">+7 (937) 574-56-46</a>.</p>
       </div>
     </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="view wrap sec doc" data-view="privacy" hidden>
+    <p class="crumbs"><a href="#home">Главная</a> / Политика обработки персональных данных</p>
+    <h1>Политика обработки персональных данных</h1>
+    <p class="muted">Редакция от 8 декабря 2026 года</p>
+
+    <h2>1. Кто обрабатывает данные</h2>
+    <p>Оператор персональных данных: ООО «СОВТЕХ» (ИНН 1655492355, КПП 165501001, ОГРН 1231600000818). Политика составлена по Федеральному закону от 27.07.2006 № 152-ФЗ «О персональных данных» и действует для всех сведений, которые посетитель оставляет на этом сайте.</p>
+
+    <h2>2. Какие данные мы получаем</h2>
+    <ul><li>имя;</li><li>номер телефона;</li><li>сведения о нужной технике или детали: марка, модель, артикул, VIN, комментарий.</li></ul>
+    <p>Мы не просим и не обрабатываем паспортные данные, сведения о здоровье, убеждениях и другие специальные категории данных.</p>
+
+    <h2>3. Зачем</h2>
+    <p>Чтобы обработать заявку: связаться с вами, проверить наличие, назвать цену и срок, подготовить счёт или договор.</p>
+
+    <h2>4. На каком основании</h2>
+    <p>Согласие посетителя, которое он даёт, отмечая галочку в форме заявки (п. 1 ч. 1 ст. 6 152-ФЗ), а также подготовка и исполнение договора, стороной которого он становится (п. 5 ч. 1 ст. 6 152-ФЗ).</p>
+
+    <h2>5. Как это происходит</h2>
+    <p>Сайт не хранит заявки на своём сервере. После нажатия кнопки «Отправить в WhatsApp» у посетителя открывается мессенджер WhatsApp с готовым текстом заявки, и он сам решает, отправлять ли его на номер <a href="tel:+79375745646">+7 (937) 574-56-46</a>.</p>
+    <p>С полученными данными мы совершаем действия, нужные для целей из раздела 3: сбор, запись, систематизацию, хранение, уточнение, использование, удаление и уничтожение. Третьим лицам данные не передаём, кроме случаев, прямо предусмотренных законом.</p>
+    <p>Сайт не устанавливает cookie и не подключает системы веб-аналитики.</p>
+
+    <h2>6. Сколько храним</h2>
+    <p>До достижения цели обработки или до отзыва согласия. После этого данные уничтожаются в течение 30 дней, если закон не требует хранить их дольше (например, в составе договора и бухгалтерских документов).</p>
+
+    <h2>7. Ваши права</h2>
+    <ul><li>узнать, какие ваши данные мы обрабатываем и как;</li><li>потребовать уточнить, заблокировать или удалить их;</li><li>отозвать согласие в любой момент;</li><li>обжаловать наши действия в Роскомнадзоре или в суде.</li></ul>
+
+    <h2>8. Как обратиться</h2>
+    <p>Позвоните или напишите в WhatsApp: <a href="tel:+79375745646">+7 (937) 574-56-46</a>. Ответим в течение 10 рабочих дней с момента обращения.</p>
+
+    <h2>9. Защита данных</h2>
+    <p>Доступ к заявкам есть только у сотрудников, которые их обрабатывают. Мы принимаем правовые, организационные и технические меры по ст. 19 152-ФЗ, чтобы данные не попали к посторонним, не были изменены или уничтожены.</p>
   </section>
 </main>
 
@@ -351,7 +400,7 @@ input, textarea { caret-color: var(--accent); }
     </div>
     <div>
       <h3>Информация</h3>
-      <a href="#about">О компании</a><a href="#delivery">Доставка и оплата</a><a href="#guarantee">Гарантия и возврат</a>
+      <a href="#about">О компании</a><a href="#delivery">Доставка и оплата</a><a href="#guarantee">Гарантия и возврат</a><a href="#privacy">Обработка персональных данных</a>
     </div>
     <div>
       <h3>Связь</h3>
@@ -432,13 +481,13 @@ function renderItem(id) {
 function route() {
   const h = location.hash.slice(1) || "home";
   const [name, arg] = h.split(/-(.*)/s);
-  const view = ["home", "catalog", "item", "about", "delivery", "guarantee", "contacts"].includes(name) ? name : "home";
+  const view = ["home", "catalog", "item", "about", "delivery", "guarantee", "contacts", "privacy"].includes(name) ? name : "home";
   document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== view);
   document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === view ? "page" : "false"));
   if (view === "catalog") { state.cat = CATS[arg] ? arg : "all"; renderFilters(); renderGrid(); }
   if (view === "item") renderItem(arg);
   if (view === "contacts") $("#topic").value = state.topic;
-  $("#cta").hidden = view === "contacts";
+  $("#cta").hidden = view === "contacts" || view === "privacy";
   window.scrollTo(0, 0);
 }
 $("#hero-img").src = SHOTS.hero;
